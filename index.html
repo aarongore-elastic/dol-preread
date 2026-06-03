@@ -3,32 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elastic for Public Sector: Executive Pre-Read Briefing</title>
-    <!-- Tailwind CSS for rich modern UI styling -->
+    <title>Elastic & Department of Labor Executive Pre-Read</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts for premium typography -->
+    <!-- Google Fonts Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for clean, sharp icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    colors: {
+                        elasticNavy: '#131b26',
+                        elasticBlue: '#005571',
+                        elasticTeal: '#00bfb3',
+                        elasticYellow: '#fec200',
+                        elasticGray: '#f8f9fa',
+                        elasticAccent: '#343a40'
+                    },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        elasticBlue: '#0055ff',
-                        elasticTeal: '#00bfb2',
-                        elasticNavy: '#070c14',
-                        elasticSlate: '#151e2e',
-                        elasticGold: '#fec107',
-                        govBlue: '#0f294a',
-                        govGray: '#e2e8f0',
                     }
                 }
             }
@@ -36,888 +34,755 @@
     </script>
     
     <style>
-        /* Modern scrollbars for the application */
+        /* Smooth transitions for interactive elements */
+        .transition-all-300 {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Custom scrollbar for premium dashboard feel */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #070c14;
+            background: #f1f5f9;
         }
         ::-webkit-scrollbar-thumb {
-            background: #1e293b;
+            background: #cbd5e1;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #0055ff;
+            background: #94a3b8;
         }
-        
-        /* Custom glow effects */
-        .neon-glow-blue {
-            box-shadow: 0 0 20px rgba(0, 85, 255, 0.25);
+
+        /* Card Flip Animation Styles */
+        .perspective-1000 {
+            perspective: 1000px;
         }
-        .neon-glow-teal {
-            box-shadow: 0 0 20px rgba(0, 191, 178, 0.25);
+        .transform-style-3d {
+            transform-style: preserve-3d;
         }
-        
-        /* Transition animations */
-        .tab-transition {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
         }
-        
-        /* Custom Keyframe Animations */
-        @keyframes subtlePulse {
-            0% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.05); opacity: 0.85; }
-            100% { transform: scale(1); opacity: 1; }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
         }
-        .pulse-accent {
-            animation: subtlePulse 2.5s infinite ease-in-out;
+        .flipped {
+            transform: rotateY(180deg);
         }
     </style>
 </head>
-<body class="bg-[#030712] text-slate-100 font-sans min-h-screen overflow-x-hidden antialiased">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-teal-500 selection:text-white">
 
-    <!-- Top-Level Navigation & Branding -->
-    <header class="border-b border-slate-800 bg-[#0b1329]/85 backdrop-blur-md sticky top-0 z-50 px-4 py-3.5">
-        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5">
-                <div class="bg-gradient-to-tr from-elasticBlue to-elasticTeal p-2.5 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/10">
-                    <i class="fa-solid fa-magnifying-glass-chart text-white text-2xl"></i>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-[10px] uppercase tracking-wider font-extrabold text-elasticTeal bg-elasticTeal/10 px-2.5 py-0.5 rounded-full border border-elasticTeal/20">Executive Pre-Read Portal</span>
-                        <span class="text-[10px] uppercase tracking-wider font-extrabold text-amber-400 bg-amber-400/10 px-2.5 py-0.5 rounded-full border border-amber-400/20">Department of Labor Briefing Context</span>
-                    </div>
-                    <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-2 mt-0.5">
-                        Elastic &amp; CISA <span class="text-slate-500 font-normal">|</span> <span class="text-blue-400">Department of Labor (DOL) Portfolio</span>
-                    </h1>
-                </div>
-            </div>
-            
-            <!-- Strategic Resource File Direct References -->
-            <div class="flex flex-wrap gap-2.5 items-center">
-                <div onclick="copyTextToClipboard('Elastic for Public Sector.PDF')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-800 rounded-lg px-3 py-1.5 cursor-pointer transition-all flex items-center gap-2 group">
-                    <i class="fa-solid fa-file-pdf text-red-500 group-hover:scale-110 transition-transform"></i>
-                    <div>
-                        <div class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Reference Document Verbatim</div>
-                        <div class="text-xs font-bold text-slate-200">Elastic for Public Sector.PDF</div>
-                    </div>
-                    <i class="fa-solid fa-copy text-slate-500 text-[10px] ml-1"></i>
-                </div>
-                <div onclick="copyTextToClipboard('Elastic Leads the Way')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-800 rounded-lg px-3 py-1.5 cursor-pointer transition-all flex items-center gap-2 group">
-                    <i class="fa-solid fa-award text-amber-400 group-hover:scale-110 transition-transform"></i>
-                    <div>
-                        <div class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Analyst Deck Verbatim</div>
-                        <div class="text-xs font-bold text-slate-200 font-sans">Elastic Leads the Way</div>
-                    </div>
-                    <i class="fa-solid fa-copy text-slate-500 text-[10px] ml-1"></i>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- DOL Executive Presentation Hero Banner -->
-    <section class="relative bg-gradient-to-r from-[#081229] via-[#040817] to-[#01040f] border-b border-slate-800/80 px-6 py-10 overflow-hidden">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(0,85,255,0.08),transparent_50%)]"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(0,191,178,0.06),transparent_50%)]"></div>
-        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-10 relative z-10">
-            <div class="max-w-3xl">
-                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-semibold text-blue-400 mb-4">
-                    <i class="fa-solid fa-shield-halved"></i> Whole-of-Government Strategic Alignment
-                </div>
-                <h2 class="text-3xl font-extrabold text-white tracking-tight leading-tight sm:text-4xl mb-4">
-                    Pioneering Modern Federal Cyber Defense &amp; Operational Scale
-                </h2>
-                <p class="text-slate-300 text-base leading-relaxed mb-4">
-                    As the Department of Labor modernizes its decentralized agency bureaus—from the Bureau of Labor Statistics (BLS) and OSHA, to the Employment and Training Administration (ETA)—information security, scale, and cross-boundary intelligence represent critical mission vectors.
-                </p>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    This interactive dashboard organizes core briefings from <strong class="text-slate-200">"Elastic for Public Sector.PDF"</strong> and analyst benchmarks from <strong class="text-slate-200">"Elastic Leads the Way"</strong>. Use the tabs below to explore how the landmark <strong class="text-white">CISA Shared SIEM-as-a-Service (SIEMaaS)</strong> platform addresses DOL logging requirements, reduces cost profiles, and accelerates search insights.
-                </p>
-            </div>
-            
-            <div class="bg-[#0b1329]/95 border border-slate-800 p-5 rounded-2xl w-full lg:w-[350px] shadow-2xl relative">
-                <div class="absolute -top-12 -right-12 w-28 h-28 bg-elasticBlue/10 rounded-full blur-2xl"></div>
-                <div class="absolute -bottom-12 -left-12 w-28 h-28 bg-elasticTeal/10 rounded-full blur-2xl"></div>
-                
-                <h3 class="text-white font-bold text-sm mb-3 uppercase tracking-wider border-b border-slate-800 pb-2 flex items-center justify-between">
-                    <span>Executive Copy Desk</span>
-                    <i class="fa-solid fa-circle-info text-slate-500 text-xs"></i>
-                </h3>
-                <p class="text-xs text-slate-400 mb-3.5">Click any asset tag to copy its exact reference name for briefings or internal memos:</p>
-                
-                <div class="space-y-2.5">
-                    <div onclick="copyTextToClipboard('Elastic for Public Sector.PDF')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-elasticTeal font-mono text-xs font-bold select-all cursor-pointer flex justify-between items-center transition-colors">
-                        <span>"Elastic for Public Sector.PDF"</span>
-                        <i class="fa-regular fa-copy text-[10px]"></i>
-                    </div>
-                    <div onclick="copyTextToClipboard('Elastic Leads the Way')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-blue-400 font-mono text-xs font-bold select-all cursor-pointer flex justify-between items-center transition-colors">
-                        <span>"Elastic Leads the Way"</span>
-                        <i class="fa-regular fa-copy text-[10px]"></i>
-                    </div>
-                    <div onclick="copyTextToClipboard('Elastic CISA Federal SIEMaaS Alliance')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-purple-400 font-mono text-xs font-bold select-all cursor-pointer flex justify-between items-center transition-colors">
-                        <span>"CISA Federal SIEMaaS Alliance"</span>
-                        <i class="fa-regular fa-copy text-[10px]"></i>
-                    </div>
-                </div>
-                
-                <div id="copyNotice" class="hidden absolute left-0 right-0 bottom-4 text-center text-xs text-green-400 font-bold transition-all animate-bounce">
-                    <i class="fa-solid fa-circle-check"></i> Copied Reference Name!
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Interactive Navigation Section -->
-    <div class="bg-[#070c16] sticky top-[73px] z-40 border-b border-slate-800">
-        <div class="max-w-7xl mx-auto flex overflow-x-auto">
-            <button id="tab-siem" onclick="changeSection('siem-section', this)" class="section-tab px-6 py-4 text-xs sm:text-sm font-semibold text-white border-b-2 border-elasticBlue bg-slate-900/60 flex items-center gap-2.5 whitespace-nowrap transition-all">
-                <i class="fa-solid fa-shield-halved text-elasticBlue"></i> CISA SIEMaaS Alliance
-            </button>
-            <button id="tab-mesh" onclick="changeSection('datamesh-section', this)" class="section-tab px-6 py-4 text-xs sm:text-sm font-semibold text-slate-400 hover:text-white border-b-2 border-transparent flex items-center gap-2.5 whitespace-nowrap transition-all">
-                <i class="fa-solid fa-network-wired text-purple-400"></i> Platform &amp; "Data Mesh"
-            </button>
-            <button id="tab-strategic" onclick="changeSection('strategic-section', this)" class="section-tab px-6 py-4 text-xs sm:text-sm font-semibold text-slate-400 hover:text-white border-b-2 border-transparent flex items-center gap-2.5 whitespace-nowrap transition-all">
-                <i class="fa-solid fa-bolt text-elasticTeal"></i> Strategic Value Pillars
-            </button>
-            <button id="tab-analyst" onclick="changeSection('analyst-section', this)" class="section-tab px-6 py-4 text-xs sm:text-sm font-semibold text-slate-400 hover:text-white border-b-2 border-transparent flex items-center gap-2.5 whitespace-nowrap transition-all">
-                <i class="fa-solid fa-medal text-amber-400"></i> Analyst Leadership &amp; Market Trust
-            </button>
-            <button id="tab-estimator" onclick="changeSection('estimator-section', this)" class="section-tab px-6 py-4 text-xs sm:text-sm font-semibold text-slate-400 hover:text-white border-b-2 border-transparent flex items-center gap-2.5 whitespace-nowrap transition-all">
-                <i class="fa-solid fa-chart-line text-emerald-400"></i> Operational Impact Estimator
-            </button>
-        </div>
-    </div>
-
-    <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 py-8">
-
-        <!-- SECTION 1: CISA SIEMaaS Alliance -->
-        <section id="siem-section" class="section-content block space-y-8">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Info Column Left -->
-                <div class="lg:col-span-1 space-y-6">
-                    <div class="bg-gradient-to-br from-slate-900 to-[#0b1329] border border-slate-800 p-6 rounded-2xl relative">
-                        <div class="absolute top-4 right-4 text-slate-600"><i class="fa-solid fa-shield-halved text-xl"></i></div>
-                        <span class="text-xs uppercase font-extrabold text-blue-400 tracking-wider">CISA Strategic Alliance</span>
-                        <h3 class="text-xl font-extrabold text-white mt-2 mb-4">Federal Shared SIEMaaS</h3>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                            Instead of forcing individual Department of Labor entities to fund, architect, and scale disparate, siloed custom monitoring infrastructures, CISA’s **SIEM-as-a-Service (SIEMaaS)** platform offers unified capabilities out-of-the-box.
-                        </p>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                            Designed to meet whole-of-government needs, this initiative establishes central standards, schemas, and cloud-native ingestion rules across Federal Civilian Executive Branch (FCEB) structures.
-                        </p>
-                        <div class="border-t border-slate-800/80 pt-4 mt-4 space-y-2.5">
-                            <div class="flex justify-between text-xs">
-                                <span class="text-slate-400">Platform Deployment</span>
-                                <span class="text-white font-bold">AWS GovCloud (US)</span>
-                            </div>
-                            <div class="flex justify-between text-xs">
-                                <span class="text-slate-400">Sovereignty Level</span>
-                                <span class="text-white font-bold text-elasticTeal">FedRAMP® High Authorized</span>
-                            </div>
-                            <div class="flex justify-between text-xs">
-                                <span class="text-slate-400">Direct Compliance Target</span>
-                                <span class="text-white font-bold text-amber-400">OMB M-21-31 Mandates</span>
-                            </div>
+    <div class="min-h-screen flex flex-col">
+        <!-- Top Sticky Navigation Bar -->
+        <nav class="sticky top-0 z-50 bg-elasticNavy border-b border-slate-800 shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center space-x-3">
+                        <!-- Elegant Geometric Logo representing Elastic Search Mesh -->
+                        <div class="flex space-x-1">
+                            <span class="w-3 h-3 bg-elasticTeal rounded-sm animate-pulse"></span>
+                            <span class="w-3 h-3 bg-elasticYellow rounded-sm"></span>
+                            <span class="w-3 h-3 bg-elasticBlue rounded-sm"></span>
                         </div>
+                        <span class="text-white font-bold tracking-wide text-lg sm:text-xl">elastic</span>
+                        <span class="text-slate-500 font-light">|</span>
+                        <span class="text-slate-300 text-xs sm:text-sm font-medium tracking-wider uppercase">Department of Labor Briefing</span>
                     </div>
-
-                    <!-- Alignment Highlights -->
-                    <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-2xl">
-                        <h4 class="text-sm font-extrabold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-                            <i class="fa-solid fa-circle-check text-elasticTeal"></i> Key Alliance Priorities
-                        </h4>
-                        <ul class="space-y-3.5 text-xs text-slate-300">
-                            <li class="flex items-start gap-2.5">
-                                <span class="bg-blue-500/10 text-blue-400 font-bold px-1.5 py-0.5 rounded text-[10px]">A1</span>
-                                <span><strong>Standardized Analytics:</strong> Streamlines telemetry across differing systems (from on-premises mainframe databases to cloud clusters).</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="bg-blue-500/10 text-blue-400 font-bold px-1.5 py-0.5 rounded text-[10px]">A2</span>
-                                <span><strong>Drastic Cost Deductions:</strong> Reduces local operational strain on custom logging formatting and duplicative backend structures.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="bg-blue-500/10 text-blue-400 font-bold px-1.5 py-0.5 rounded text-[10px]">A3</span>
-                                <span><strong>Collective Defenses:</strong> Establishes a singular defense platform, allowing rapid remediation of sophisticated nation-state threat campaigns.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Interactive Telemetry Dashboard Simulator Right -->
-                <div class="lg:col-span-2 bg-[#0b1329] border border-slate-800/80 p-6 rounded-2xl flex flex-col justify-between shadow-xl">
-                    <div>
-                        <div class="flex justify-between items-center mb-4 flex-wrap gap-3">
-                            <div>
-                                <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                                    DOL Mock Telemetry Ingestion Simulator
-                                </h3>
-                                <p class="text-xs text-slate-400">Simulate streaming live telemetry from decentralized DOL systems (BLS, OSHA, ETA) into the unified CISA SIEMaaS pipeline.</p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <button onclick="triggerDOLSink()" class="bg-gradient-to-r from-elasticBlue to-blue-600 hover:from-blue-600 hover:to-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors flex items-center gap-2 shadow-lg shadow-blue-500/10">
-                                    <i class="fa-solid fa-arrows-rotate animate-spin-slow"></i> Force Log Ingestion
-                                </button>
-                                <span class="text-xs text-slate-400 bg-slate-950 px-2.5 py-1.5 rounded-md border border-slate-800">Status: <strong class="text-emerald-400">ACTIVE</strong></span>
-                            </div>
-                        </div>
-
-                        <!-- Grid representing simulated live feed logs -->
-                        <div class="bg-slate-950 border border-slate-800/80 rounded-xl p-4 font-mono text-xs text-slate-300 h-64 overflow-y-auto mb-4 scrollbar-thin" id="telemetryLogConsole">
-                            <!-- Populated dynamically via script -->
-                        </div>
-
-                        <!-- System Controls & Real-Time Aggregated Metrics -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                            <div class="bg-slate-950/80 border border-slate-800/80 p-3.5 rounded-xl text-center">
-                                <div class="text-slate-400 text-[9px] uppercase tracking-wider font-extrabold">Aggregated Events Ingested</div>
-                                <div id="metricTelemetryCount" class="text-lg font-bold text-white mt-1">124,842</div>
-                            </div>
-                            <div class="bg-slate-950/80 border border-slate-800/80 p-3.5 rounded-xl text-center">
-                                <div class="text-slate-400 text-[9px] uppercase tracking-wider font-extrabold">Average MTTD</div>
-                                <div class="text-lg font-bold text-elasticTeal mt-1">&lt; 3 Seconds</div>
-                            </div>
-                            <div class="bg-slate-950/80 border border-slate-800/80 p-3.5 rounded-xl text-center">
-                                <div class="text-slate-400 text-[9px] uppercase tracking-wider font-extrabold">Log Volume Saved</div>
-                                <div class="text-lg font-bold text-purple-400 mt-1">Up to 42%</div>
-                            </div>
-                            <div class="bg-slate-950/80 border border-slate-800/80 p-3.5 rounded-xl text-center">
-                                <div class="text-slate-400 text-[9px] uppercase tracking-wider font-extrabold">Analyst Resolution Ratio</div>
-                                <div class="text-lg font-bold text-emerald-400 mt-1">100% Secure</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 p-4 bg-slate-950/50 border border-slate-800/80 rounded-xl text-xs text-slate-400 flex items-start gap-3">
-                        <i class="fa-solid fa-circle-exclamation text-amber-500 text-lg mt-0.5"></i>
-                        <span class="leading-relaxed">
-                            <strong>Standard Alignment Directive:</strong> By shifting telemetry processing directly into standard shared spaces, individual agencies automatically conform to high-security baselines without local burden, addressing Federal Government compliance structures.
+                    <div class="flex items-center space-x-4 text-xs sm:text-sm text-slate-300">
+                        <span class="bg-elasticBlue/40 text-elasticTeal px-3 py-1 rounded-full border border-elasticTeal/20 font-semibold">
+                            <i class="fa-solid fa-calendar-days mr-1.5"></i> June 16 Executive Pre-Read
                         </span>
                     </div>
                 </div>
             </div>
-        </section>
+        </nav>
 
-        <!-- SECTION 2: "Data Mesh" & Platform Architecture -->
-        <section id="datamesh-section" class="section-content hidden space-y-8">
-            <div class="bg-[#0b1329] border border-slate-800/85 p-6 rounded-2xl shadow-xl">
-                <div class="flex flex-col lg:flex-row gap-8 items-start">
-                    <div class="lg:w-1/2 space-y-6">
-                        <span class="text-xs font-bold uppercase text-purple-400 tracking-wider">Solution Blueprint</span>
-                        <h3 class="text-2xl font-extrabold text-white leading-snug">The Challenge: Data Problems are Mission Problems</h3>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Whether providing critical public services, strengthening operational resilience, or protecting highly targeted systems, you need the ability to extract value from the right data at the right time. (Reference: <strong class="text-slate-200">"Elastic for Public Sector.PDF" Page 1</strong>).
-                        </p>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Federal organizations operate with exorbitant amounts of data, stored in incompatible formats and environments, derived from IoT devices, IT infrastructure, cybersecurity logs, asset registers, and citizen portals. Silos cause friction.
-                        </p>
-                        
-                        <!-- Interactive Toggle Widget -->
-                        <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
-                            <h4 class="text-xs font-extrabold uppercase text-slate-400 tracking-widest mb-3 flex items-center justify-between">
-                                <span>Interactive Architecture Sandbox</span>
-                                <span class="text-[9px] text-purple-400 font-bold border border-purple-500/20 px-2 py-0.5 rounded bg-purple-500/10">Page 1 Concept</span>
-                            </h4>
-                            <div class="grid grid-cols-2 gap-2 mb-4">
-                                <button id="btnSiloArchitecture" onclick="toggleArchitectureDiagram('silo')" class="px-3 py-2 text-xs font-semibold rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all">
-                                    Legacy Data Silos
-                                </button>
-                                <button id="btnMeshArchitecture" onclick="toggleArchitectureDiagram('mesh')" class="px-3 py-2 text-xs font-semibold rounded bg-purple-950 hover:bg-purple-900 text-white border border-purple-500 transition-all shadow-md">
-                                    Modern "Data Mesh" Layer
-                                </button>
-                            </div>
-                            
-                            <!-- Dynamic SVG / Architecture Visualization Container -->
-                            <div class="bg-[#070c14] rounded-lg p-4 h-48 flex items-center justify-center border border-slate-800/80" id="architectureCanvas">
-                                <!-- Populated dynamically by script (Default: Mesh) -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="lg:w-1/2 w-full space-y-6">
-                        <div class="bg-slate-950/80 border border-slate-800 p-6 rounded-2xl relative">
-                            <span class="absolute top-4 right-4 text-xs font-bold text-slate-500 font-mono">Page 1 Context</span>
-                            <h4 class="text-sm font-extrabold uppercase tracking-wider text-slate-300 mb-4 flex items-center gap-2">
-                                <i class="fa-solid fa-cube text-elasticTeal"></i> Unified Search AI Stack
-                            </h4>
-                            <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                                Elastic acts as a force multiplier, bringing speed, scale, and relevance to any data-centric operation. Rather than forcing expensive data transfer loops, a modern decentralized approach accesses information securely wherever it lives.
-                            </p>
-                            
-                            <div class="space-y-4 border-t border-slate-900 pt-4">
-                                <div class="flex items-start gap-3">
-                                    <div class="bg-blue-500/15 p-2 rounded-lg text-blue-400 mt-1"><i class="fa-solid fa-layer-group text-xs"></i></div>
-                                    <div>
-                                        <h5 class="text-xs font-bold text-white">Support Any Data, Any Source</h5>
-                                        <p class="text-[11px] text-slate-400 mt-0.5">Natively process text files, system logs, geospatial tracks, binary objects, and structured database profiles.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <div class="bg-purple-500/15 p-2 rounded-lg text-purple-400 mt-1"><i class="fa-solid fa-brain text-xs"></i></div>
-                                    <div>
-                                        <h5 class="text-xs font-bold text-white">Consolidated Platform Layer</h5>
-                                        <p class="text-[11px] text-slate-400 mt-0.5">Combines ingestion controls, secure decentralized storage, real-time analytics, AI/ML models, and flexible kibana visualization tools inside a single license tier.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <div class="bg-teal-500/15 p-2 rounded-lg text-teal-400 mt-1"><i class="fa-solid fa-clock-rotate-left text-xs"></i></div>
-                                    <div>
-                                        <h5 class="text-xs font-bold text-white">Real-Time Operational Resilience</h5>
-                                        <p class="text-[11px] text-slate-400 mt-0.5">Consolidates DevSecOps monitoring, IT compliance workflows, active threat hunts, and system security assessments simultaneously.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 3: Key Strategic Values -->
-        <section id="strategic-section" class="section-content hidden space-y-8">
-            <div class="bg-[#0b1329] border border-slate-800/80 p-6 rounded-2xl shadow-xl">
-                <div class="max-w-3xl mb-8">
-                    <span class="text-xs font-bold text-elasticTeal uppercase tracking-wider">Mission Capabilities</span>
-                    <h3 class="text-2xl font-extrabold text-white mt-1">Why Public Sector Organizations Standardize on Elastic</h3>
-                    <p class="text-slate-300 text-sm mt-2">
-                        Derived directly from page 2 of <strong class="text-slate-200">"Elastic for Public Sector.PDF"</strong>, these core strategic value drivers show how the platform resolves federal infrastructure challenges.
-                    </p>
-                </div>
-
-                <!-- Card Grid representing PDF page 2 capabilities -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Column 1 -->
-                    <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl hover:border-blue-500/50 transition-all flex flex-col justify-between">
-                        <div>
-                            <div class="text-blue-400 text-xl mb-3"><i class="fa-solid fa-users-gear"></i></div>
-                            <h4 class="text-white font-bold text-base mb-2">Facilitate Agility &amp; Collaboration</h4>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Elastic stores all records in fully non-proprietary formats. This gives DOL bureaus total freedom to share code and configuration templates with other systems, leverage massive community tools, and rapidly absorb emerging software stacks.
-                            </p>
-                        </div>
-                        <span class="text-[9px] text-slate-500 mt-4 border-t border-slate-900 pt-2 block">Reference: "Elastic for Public Sector.PDF" Page 2</span>
-                    </div>
-
-                    <!-- Column 2 -->
-                    <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl hover:border-purple-500/50 transition-all flex flex-col justify-between">
-                        <div>
-                            <div class="text-purple-400 text-xl mb-3"><i class="fa-solid fa-folder-shield"></i></div>
-                            <h4 class="text-white font-bold text-base mb-2">Own &amp; Control Your Data</h4>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Complete data sovereignty. Elastic allows public sector teams to manage how, when, and why their critical telemetry is queried or retained without having to go through a costly third party or pay exorbitant premium retrieval fees.
-                            </p>
-                        </div>
-                        <span class="text-[9px] text-slate-500 mt-4 border-t border-slate-900 pt-2 block">Reference: "Elastic for Public Sector.PDF" Page 2</span>
-                    </div>
-
-                    <!-- Column 3 -->
-                    <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl hover:border-emerald-500/50 transition-all flex flex-col justify-between">
-                        <div>
-                            <div class="text-emerald-400 text-xl mb-3"><i class="fa-solid fa-tower-broadcast"></i></div>
-                            <h4 class="text-white font-bold text-base mb-2">Resilient Edge Operations (DIL)</h4>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Optimized for Disconnected, Intermittent, and Limited (DIL) settings. Teams run native edge searches seamlessly. Remote cloud nodes can be dynamically prioritized to guarantee communication lines inside high-value nodes first.
-                            </p>
-                        </div>
-                        <span class="text-[9px] text-slate-500 mt-4 border-t border-slate-900 pt-2 block">Reference: "Elastic for Public Sector.PDF" Page 2</span>
-                    </div>
-
-                    <!-- Column 4 -->
-                    <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl hover:border-amber-500/50 transition-all flex flex-col justify-between">
-                        <div>
-                            <div class="text-amber-400 text-xl mb-3"><i class="fa-solid fa-chart-pie"></i></div>
-                            <h4 class="text-white font-bold text-base mb-2">Democratize Complex Analytics</h4>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Empowers field investigators and administrative personnel to access and interact with machine-learning forecasts, automated system relationship layouts, and analytical graphs without requiring advanced data science credentials.
-                            </p>
-                        </div>
-                        <span class="text-[9px] text-slate-500 mt-4 border-t border-slate-900 pt-2 block">Reference: "Elastic for Public Sector.PDF" Page 2</span>
-                    </div>
-
-                    <!-- Column 5 -->
-                    <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl hover:border-rose-500/50 transition-all flex flex-col justify-between">
-                        <div>
-                            <div class="text-rose-400 text-xl mb-3"><i class="fa-solid fa-shield-cat"></i></div>
-                            <h4 class="text-white font-bold text-base mb-2">Mitigate Complex Cyber Attacks</h4>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Consolidates IT telemetry and Zero Trust verification criteria into a centralized workspace, using real-time machine learning indicators to drastically lower security investigation timelines (MTTR) across your network.
-                            </p>
-                        </div>
-                        <span class="text-[9px] text-slate-500 mt-4 border-t border-slate-900 pt-2 block">Reference: "Elastic for Public Sector.PDF" Page 2</span>
-                    </div>
-
-                    <!-- Column 6 -->
-                    <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl hover:border-teal-500/50 transition-all flex flex-col justify-between">
-                        <div>
-                            <div class="text-teal-400 text-xl mb-3"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                            <h4 class="text-white font-bold text-base mb-2">Secure Generative AI Integration</h4>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Bridges the gap between federal security frameworks and public language models (LLMs). Use Elastic as a contextually relevant, secure layer, ensuring proprietary or protected data is never leaked or indexed by public models.
-                            </p>
-                        </div>
-                        <span class="text-[9px] text-slate-500 mt-4 border-t border-slate-900 pt-2 block">Reference: "Elastic for Public Sector.PDF" Page 2</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 4: Analyst Leadership & Market Trust -->
-        <section id="analyst-section" class="section-content hidden space-y-8">
-            <div class="bg-[#0b1329] border border-slate-800/80 p-6 rounded-2xl shadow-xl">
-                <div class="max-w-3xl mb-8">
-                    <span class="text-xs font-bold text-amber-500 uppercase tracking-wider">Independent Market Analysis</span>
-                    <h3 class="text-2xl font-extrabold text-white mt-1">Elastic Leads the Way: Search, Observability, and Security</h3>
-                    <p class="text-slate-300 text-sm mt-2">
-                        Independent advisory research highlights Elastic's strong market performance. Below is the verbatim assessment mapping Elastic's industry leadership from <strong class="text-slate-200">"Elastic Leads the Way"</strong>.
-                    </p>
-                </div>
-
-                <!-- Analyst Grid Mapping Three Core Pillars Verbatim -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    
-                    <!-- Search Pillar -->
-                    <div class="bg-slate-950/90 border border-slate-800/80 rounded-xl p-5 hover:border-blue-500/50 transition-all flex flex-col justify-between shadow-lg">
-                        <div>
-                            <div class="flex items-center gap-3 mb-4">
-                                <div class="bg-blue-500/10 text-blue-400 p-2.5 rounded-lg border border-blue-500/20">
-                                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
-                                </div>
-                                <h4 class="text-lg font-bold text-white">Search</h4>
-                            </div>
-                            <ul class="space-y-4 text-xs text-slate-300 border-t border-slate-900 pt-4">
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-medal text-amber-400 mt-0.5"></i>
-                                    <span><strong>Leader</strong> in the IDC MarketScape: Knowledge Discovery 2025.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-medal text-amber-400 mt-0.5"></i>
-                                    <span><strong>Leader</strong> in the Forrester Wave™: Cognitive Search Platforms 2025.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-medal text-amber-400 mt-0.5"></i>
-                                    <span><strong>Leader</strong> in the IDC MarketScape: Knowledge for External-Facing Use Cases 2024.</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="border-t border-slate-900 pt-3 mt-4 text-[9px] text-slate-500 tracking-wide font-mono uppercase">
-                            Resource: "Elastic Leads the Way" Slide 1
-                        </div>
-                    </div>
-
-                    <!-- Security Pillar -->
-                    <div class="bg-slate-950/90 border border-slate-800/80 rounded-xl p-5 hover:border-purple-500/50 transition-all flex flex-col justify-between shadow-lg">
-                        <div>
-                            <div class="flex items-center gap-3 mb-4">
-                                <div class="bg-purple-500/10 text-purple-400 p-2.5 rounded-lg border border-purple-500/20">
-                                    <i class="fa-solid fa-shield-halved text-lg"></i>
-                                </div>
-                                <h4 class="text-lg font-bold text-white">Security</h4>
-                            </div>
-                            <ul class="space-y-3 text-xs text-slate-300 border-t border-slate-900 pt-4">
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-medal text-amber-400 mt-0.5"></i>
-                                    <span><strong>Leader</strong> in The Forrester Wave™: Security Analytics Platforms 2025.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-wand-magic-sparkles text-purple-400 mt-0.5"></i>
-                                    <span><strong>Visionary</strong> in Gartner® Magic Quadrant™ for SIEM 2025.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-medal text-amber-400 mt-0.5"></i>
-                                    <span><strong>Leader</strong> in the IDC MarketScape: Worldwide (XDR) Software 2025.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-medal text-amber-400 mt-0.5"></i>
-                                    <span><strong>Leader</strong> in the IDC MarketScape: Worldwide for SIEM 2024.</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="border-t border-slate-900 pt-3 mt-4 text-[9px] text-slate-500 tracking-wide font-mono uppercase">
-                            Resource: "Elastic Leads the Way" Slide 1
-                        </div>
-                    </div>
-
-                    <!-- Observability Pillar -->
-                    <div class="bg-slate-950/90 border border-slate-800/80 rounded-xl p-5 hover:border-emerald-500/50 transition-all flex flex-col justify-between shadow-lg">
-                        <div>
-                            <div class="flex items-center gap-3 mb-4">
-                                <div class="bg-emerald-500/10 text-emerald-400 p-2.5 rounded-lg border border-emerald-500/20">
-                                    <i class="fa-solid fa-chart-line text-lg"></i>
-                                </div>
-                                <h4 class="text-lg font-bold text-white">Observability</h4>
-                            </div>
-                            <ul class="space-y-4 text-xs text-slate-300 border-t border-slate-900 pt-4">
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-medal text-amber-400 mt-0.5"></i>
-                                    <span><strong>Leader</strong> in the Gartner® Magic Quadrant™ for Observability Platforms 2025.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-medal text-amber-400 mt-0.5"></i>
-                                    <span><strong>Leader</strong> in the IDC MarketScape: Worldwide Observability Platforms 2025.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-chevron-up text-emerald-400 mt-0.5"></i>
-                                    <span><strong>Strong Performer</strong> in The Forrester Wave™: AIOps.</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="border-t border-slate-900 pt-3 mt-4 text-[9px] text-slate-500 tracking-wide font-mono uppercase">
-                            Resource: "Elastic Leads the Way" Slide 1
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Trusted Agencies List representing Slide 2 Graphic Content -->
-                <div class="mt-8 border-t border-slate-800/80 pt-8">
-                    <h4 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-6 flex items-center gap-2">
-                        <i class="fa-solid fa-check-double text-elasticTeal"></i> Global Deployments: Used and Trusted By
-                    </h4>
-                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center flex flex-col justify-center items-center group hover:border-slate-700 transition-colors">
-                            <i class="fa-solid fa-shield-halved text-2xl text-blue-400 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <h5 class="text-white font-bold text-xs">U.S. Army</h5>
-                            <span class="text-[9px] text-slate-500 mt-0.5">Tactical Land Defenses</span>
-                        </div>
-                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center flex flex-col justify-center items-center group hover:border-slate-700 transition-colors">
-                            <i class="fa-solid fa-jet-fighter text-2xl text-purple-400 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <h5 class="text-white font-bold text-xs">U.S. Air Force</h5>
-                            <span class="text-[9px] text-slate-500 mt-0.5">Global Threat Monitoring</span>
-                        </div>
-                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center flex flex-col justify-center items-center group hover:border-slate-700 transition-colors">
-                            <i class="fa-solid fa-shield-virus text-2xl text-elasticTeal mb-2 group-hover:scale-110 transition-transform"></i>
-                            <h5 class="text-white font-bold text-xs">CISA</h5>
-                            <span class="text-[9px] text-slate-500 mt-0.5">SIEMaaS Shared Standard</span>
-                        </div>
-                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center flex flex-col justify-center items-center group hover:border-slate-700 transition-colors">
-                            <i class="fa-solid fa-handcuffs text-2xl text-rose-400 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <h5 class="text-white font-bold text-xs">NCIS</h5>
-                            <span class="text-[9px] text-slate-500 mt-0.5">Defense Intelligence Investigations</span>
-                        </div>
-                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center flex flex-col justify-center items-center group hover:border-slate-700 transition-colors">
-                            <i class="fa-solid fa-atom text-2xl text-emerald-400 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <h5 class="text-white font-bold text-xs">Oak Ridge</h5>
-                            <span class="text-[9px] text-slate-500 mt-0.5">National Laboratory</span>
-                        </div>
-                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center flex flex-col justify-center items-center group hover:border-slate-700 transition-colors">
-                            <i class="fa-solid fa-school text-2xl text-yellow-500 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <h5 class="text-white font-bold text-xs">Texas A&amp;M</h5>
-                            <span class="text-[9px] text-slate-500 mt-0.5">University System</span>
-                        </div>
-                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center flex flex-col justify-center items-center group hover:border-slate-700 transition-colors">
-                            <i class="fa-solid fa-hospital text-2xl text-red-500 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <h5 class="text-white font-bold text-xs">NHS (UK)</h5>
-                            <span class="text-[9px] text-slate-500 mt-0.5">National Health Service</span>
-                        </div>
-                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center flex flex-col justify-center items-center group hover:border-slate-700 transition-colors">
-                            <i class="fa-solid fa-heart-pulse text-2xl text-amber-500 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <h5 class="text-white font-bold text-xs">Nebraska Medicine</h5>
-                            <span class="text-[9px] text-slate-500 mt-0.5">UNMC System Network</span>
-                        </div>
-                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center flex flex-col justify-center items-center group hover:border-slate-700 transition-colors">
-                            <i class="fa-solid fa-crown text-2xl text-indigo-400 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <h5 class="text-white font-bold text-xs">Ministry of Defence</h5>
-                            <span class="text-[9px] text-slate-500 mt-0.5">UK Sovereign Defense</span>
-                        </div>
-                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center flex flex-col justify-center items-center group hover:border-slate-700 transition-colors">
-                            <i class="fa-solid fa-network-wired text-2xl text-teal-400 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <h5 class="text-white font-bold text-xs">ECS</h5>
-                            <span class="text-[9px] text-slate-500 mt-0.5">Enterprise Integrator</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 5: Operational Impact Estimator -->
-        <section id="estimator-section" class="section-content hidden space-y-8">
-            <div class="bg-[#0b1329] border border-slate-800/80 p-6 rounded-2xl shadow-xl">
-                <div class="max-w-3xl mb-6">
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Strategic Framework</span>
-                    <h3 class="text-2xl font-extrabold text-white mt-1">DOL Operational &amp; Compliance Impact Estimator</h3>
-                    <p class="text-slate-300 text-sm mt-2">
-                        Analyze security efficiency trendlines, estimated hot storage data footprint savings, and zero trust standard rankings when aligning individual DOL bureaus under standard FedRAMP High SIEMaaS hosting.
-                    </p>
-                </div>
-
-                <!-- Input Controls Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-slate-950/80 border border-slate-800 p-6 rounded-xl">
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-400 mb-2 tracking-wider">Estimated Monthly Ingest Volume</label>
-                        <select id="estIngest" onchange="calculateStrategicMetrics()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:border-elasticBlue">
-                            <option value="50">50 Terabytes (Small Bureau Baseline)</option>
-                            <option value="150" selected>150 Terabytes (Moderate Aggregate Standard)</option>
-                            <option value="500">500 Terabytes (Enterprise Bureau Scale)</option>
-                            <option value="1000">1 Petabyte + (Consolidated DOL Cross-Agency Ingestion)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-400 mb-2 tracking-wider">Storage Index Lifecycle Mode</label>
-                        <select id="estStorage" onchange="calculateStrategicMetrics()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:border-elasticBlue">
-                            <option value="cold">Elastic Cold/Frozen Tier Search enabled (Archived to AWS S3)</option>
-                            <option value="hot" selected>Hot Storage only (Uncompressed Search Tier)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-400 mb-2 tracking-wider">Active Incident Frequency Baseline</label>
-                        <select id="estIncidents" onchange="calculateStrategicMetrics()" class="w-full bg-[#151e2e] border border-slate-800 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:border-elasticBlue">
-                            <option value="high" selected>Continuous Alert Volatility (50+ active triggers daily)</option>
-                            <option value="moderate">Moderate Operations (10-20 active triggers daily)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Dynamic Outcome Cards Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6 pt-6 border-t border-slate-800/80">
-                    <div class="bg-slate-950/90 border border-slate-800/85 p-5 rounded-xl text-center">
-                        <div class="text-slate-400 text-xs font-bold uppercase tracking-wider">Projected Storage Compression Benefit</div>
-                        <div id="outSavings" class="text-3xl font-extrabold text-elasticTeal mt-2">$420,000 / year</div>
-                        <span class="text-[10px] text-slate-500 mt-2 block">Optimizing indexing lifetimes via cold data tiers</span>
-                    </div>
-                    <div class="bg-slate-950/90 border border-slate-800/85 p-5 rounded-xl text-center">
-                        <div class="text-slate-400 text-xs font-bold uppercase tracking-wider">Mean Time to Detect (MTTD) Speedup</div>
-                        <div id="outMttd" class="text-3xl font-extrabold text-blue-400 mt-2">94% Acceleration</div>
-                        <span class="text-[10px] text-slate-500 mt-2 block">Leveraging unified Search AI cluster queries</span>
-                    </div>
-                    <div class="bg-slate-950/90 border border-slate-800/85 p-5 rounded-xl text-center">
-                        <div class="text-slate-400 text-xs font-bold uppercase tracking-wider">Federal Logging Alignment Index</div>
-                        <div class="text-3xl font-extrabold text-emerald-400 mt-2">OMB M-21-31 EL3</div>
-                        <span class="text-[10px] text-slate-500 mt-2 block">Fully satisfying Event Logging Tier 3 standards</span>
-                    </div>
-                </div>
+        <!-- Main Workspace Grid -->
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- Dashboard Hero / Objective -->
+            <div class="relative overflow-hidden bg-gradient-to-br from-elasticNavy via-elasticBlue to-elasticNavy text-white rounded-3xl p-6 sm:p-10 shadow-xl mb-10 border border-slate-800">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,191,179,0.15),transparent_45%)]"></div>
                 
-                <div class="mt-6 p-4 bg-slate-950/40 border border-slate-800/85 rounded-xl text-xs text-slate-400">
-                    <p class="leading-relaxed m-0">
-                        *Disclaimer: This calculator yields high-level estimates designed to assist DOL architects during early program modeling. Values are guided by common public sector standard metrics.
+                <div class="relative z-10 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 bg-elasticTeal/10 text-elasticTeal border border-elasticTeal/20 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-elasticTeal opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-elasticTeal"></span>
+                        </span>
+                        Strategic Partnership Alignment
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+                        Transforming Massive Agency Data into <span class="text-elasticTeal">Actionable Mission Intelligence</span>
+                    </h1>
+                    
+                    <p class="text-slate-300 text-base sm:text-lg mb-6 leading-relaxed">
+                        To align on strategic workflows ahead of our <strong>June 16th executive meeting</strong>, this interactive dashboard synthesizes foundational proof points, federal standards, and third-party validation showing how Elastic solves the complex data challenges faced by the Department of Labor.
                     </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800 text-sm">
+                        <div class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-elasticTeal mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-100">Establish Context</h4>
+                                <p class="text-slate-400 text-xs">Who is Elastic & why partner</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-elasticTeal mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-100">Proven Blueprint</h4>
+                                <p class="text-slate-400 text-xs">CISA Shared SIEM initiative</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-elasticTeal mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-100">Actionable Use Cases</h4>
+                                <p class="text-slate-400 text-xs">Focused priorities for 6/16</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </section>
 
-    </main>
+            <!-- Live Interactive Search AI Sandbox (Drives home the Search Company narrative immediately) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-10">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-elasticBlue tracking-widest">Experience the core platform</span>
+                        <h2 class="text-2xl font-extrabold text-elasticNavy mt-1">Search AI Interactive Simulator</h2>
+                        <p class="text-slate-500 text-sm">Elastic is <span class="italic">the Search AI Company</span>. Use our interactive query simulator to instantly extract insights from our verified source materials.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="runSampleSearch('Zero Trust')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-300 transition duration-150">
+                            Try "Zero Trust"
+                        </button>
+                        <button onclick="runSampleSearch('Data Mesh')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-300 transition duration-150">
+                            Try "Data Mesh"
+                        </button>
+                        <button onclick="runSampleSearch('CISA Contract')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-300 transition duration-150">
+                            Try "CISA Contract"
+                        </button>
+                    </div>
+                </div>
 
-    <!-- Page Footer -->
-    <footer class="border-t border-slate-800 bg-[#02050d] py-10 mt-16 text-center text-slate-500 text-xs px-4">
-        <div class="max-w-7xl mx-auto space-y-3.5">
-            <p>
-                Interactive pre-read designed for the Department of Labor (DOL) leadership team. Constructed using documented resources from <strong>"Elastic for Public Sector.PDF"</strong> and analyst matrices from <strong>"Elastic Leads the Way"</strong>.
-            </p>
-            <p class="text-[10px] text-slate-600">
-                Elastic, Elasticsearch, and associated marks are trademarks of Elasticsearch B.V. and registered in the U.S. and other jurisdictions.
-            </p>
-        </div>
-    </footer>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass text-elasticTeal text-lg"></i>
+                    </div>
+                    <input type="text" id="sandboxSearchInput" oninput="executeInteractiveSearch()" 
+                           placeholder="Type to search agency datasets, documents, or CISA alignment rules... (e.g., 'Analyst Rankings' or 'DIL')" 
+                           class="w-full pl-12 pr-4 py-4 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-elasticTeal focus:bg-white focus:outline-none focus:ring-4 focus:ring-teal-100 transition-all duration-200 text-slate-800 placeholder-slate-400 font-medium">
+                </div>
 
-    <!-- Custom Interactive System JavaScript -->
+                <!-- Live Search Results Output -->
+                <div id="searchResultsArea" class="mt-4 hidden animate-fadeIn">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-400 border-b border-slate-100 pb-2 mb-3">
+                        <span id="resultsCount">0 Results Found</span>
+                        <span>Search AI Retrieval Layer</span>
+                    </div>
+                    <div id="resultsList" class="space-y-3 max-h-[250px] overflow-y-auto pr-2">
+                        <!-- Dynamic content injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TWO-COLUMN MAIN SECTIONS -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Left Column (Span 2): Tabs & Core Capabilities -->
+                <div class="lg:col-span-2 space-y-8">
+                    
+                    <!-- The CISA Shared Federal SIEM Case Study Section -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-gradient-to-r from-elasticBlue to-elasticNavy p-6 text-white flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-white/10 p-2.5 rounded-lg border border-white/10">
+                                    <i class="fa-solid fa-shield-halved text-elasticTeal text-xl"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs uppercase text-elasticTeal font-bold tracking-widest">A New Shared Standard</span>
+                                    <h3 class="text-xl font-extrabold">Elastic-CISA Shared Federal SIEM</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-slate-800 text-emerald-400 px-2.5 py-1 rounded-full font-mono border border-slate-700">SIEMaaS</span>
+                        </div>
+                        
+                        <!-- Tabs Navigation -->
+                        <div class="flex border-b border-slate-200 bg-slate-50">
+                            <button id="tabBtn1" onclick="switchCisaTab(0)" class="flex-1 py-4 px-4 text-center font-bold text-sm text-elasticBlue border-b-2 border-elasticTeal bg-white transition-all duration-200 focus:outline-none">
+                                <i class="fa-solid fa-cubes mr-2"></i>The Initiative
+                            </button>
+                            <button id="tabBtn2" onclick="switchCisaTab(1)" class="flex-1 py-4 px-4 text-center font-bold text-sm text-slate-500 border-b-2 border-transparent hover:text-elasticBlue hover:bg-slate-100 transition-all duration-200 focus:outline-none">
+                                <i class="fa-solid fa-sack-dollar mr-2"></i>Funding & Scale
+                            </button>
+                            <button id="tabBtn3" onclick="switchCisaTab(2)" class="flex-1 py-4 px-4 text-center font-bold text-sm text-slate-500 border-b-2 border-transparent hover:text-elasticBlue hover:bg-slate-100 transition-all duration-200 focus:outline-none">
+                                <i class="fa-solid fa-network-wired mr-2"></i>Mission Advantage
+                            </button>
+                        </div>
+                        
+                        <!-- Tab Contents -->
+                        <div class="p-6">
+                            <!-- Tab 1: The Initiative -->
+                            <div id="cisaTabContent0" class="space-y-4 animate-fadeIn">
+                                <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                                    According to the cybersecurity briefing <strong>"Elastic/CISA move toward a shared federal SIEM"</strong>, CISA is partnering with Elastic to deliver, host, and operate a secure, unified cloud-based SIEM platform.
+                                </p>
+                                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-elasticNavy text-sm mb-2 flex items-center">
+                                        <i class="fa-solid fa-cloud-arrow-up text-elasticTeal mr-2"></i>
+                                        Standardized FedRAMP Cloud Hosting
+                                    </h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Hosted directly on the FedRAMP-certified Elastic Cloud, this initiative standardizes how federal civilian agencies ingest, process, and act upon critical infrastructure cybersecurity log data.
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 italic flex items-center gap-1.5 pt-2">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    Source: "https://www.msspalert.com/brief/elastic-cisa-move-toward-a-shared-federal-siem"
+                                </div>
+                            </div>
+                            
+                            <!-- Tab 2: Funding & Scale -->
+                            <div id="cisaTabContent1" class="hidden space-y-4 animate-fadeIn">
+                                <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                                    The shared service model allows civilian executive branch agencies to modernize their cyber defenses with zero procurement friction or budget overlap.
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                                        <div class="text-xs font-bold text-emerald-800 uppercase tracking-widest mb-1">Base Contract Value</div>
+                                        <div class="text-2xl font-extrabold text-emerald-900">$26 Million</div>
+                                        <div class="text-xs text-emerald-700 mt-1">Initial base year for centralized services</div>
+                                    </div>
+                                    <div class="p-4 bg-teal-50 rounded-xl border border-teal-100">
+                                        <div class="text-xs font-bold text-teal-800 uppercase tracking-widest mb-1">5-Year Ceiling</div>
+                                        <div class="text-2xl font-extrabold text-teal-900">$130 Million</div>
+                                        <div class="text-xs text-teal-700 mt-1">Total contract capacity through ECS</div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-500 italic mt-2">
+                                    * Managed in cooperation with prime contractor <strong>ECS</strong>, establishing a seamless baseline deployment model for federal agencies.
+                                </p>
+                            </div>
+                            
+                            <!-- Tab 3: Mission Advantage -->
+                            <div id="cisaTabContent2" class="hidden space-y-4 animate-fadeIn">
+                                <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                                    Integrating standard configurations across federal networks streamlines incident detection and provides distinct defense parameters.
+                                </p>
+                                <div class="space-y-3">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-6 h-6 rounded-full bg-elasticTeal/10 text-elasticTeal flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</div>
+                                        <div>
+                                            <h5 class="text-sm font-bold text-slate-800">Eliminates Costly Silos</h5>
+                                            <p class="text-xs text-slate-500">Unifies multi-agency telemetry data dynamically in real time without forcing complex localized data ingestion systems.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-6 h-6 rounded-full bg-elasticTeal/10 text-elasticTeal flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
+                                        <div>
+                                            <h5 class="text-sm font-bold text-slate-800">CISA-Funded Cyber Defense</h5>
+                                            <p class="text-xs text-slate-500">Empowers the Department of Labor to capitalize on a centralized platform, allowing local budget resources to support active security engineering and threat hunt work.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Focus Areas & Use Cases Accordion -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="p-6 border-b border-slate-100">
+                            <span class="text-xs font-bold uppercase text-elasticBlue tracking-widest">Mission Realization</span>
+                            <h3 class="text-xl font-extrabold text-elasticNavy mt-1">Strategic DOL Use Cases</h3>
+                            <p class="text-slate-500 text-xs sm:text-sm mt-1">Explore what the Department of Labor can target on June 16th with Elastic's flexible solutions.</p>
+                        </div>
+
+                        <div class="divide-y divide-slate-100">
+                            
+                            <!-- Accordion 1 -->
+                            <div class="accordion-item">
+                                <button onclick="toggleAccordion(0)" class="w-full py-5 px-6 flex items-center justify-between hover:bg-slate-50/50 transition duration-150 text-left">
+                                    <span class="font-bold text-slate-800 flex items-center text-sm sm:text-base">
+                                        <i class="fa-solid fa-users text-elasticTeal mr-3"></i>
+                                        Customer Experience & Data Ingestion
+                                    </span>
+                                    <span id="accIcon0" class="text-slate-400 transition-transform duration-200 transform"><i class="fa-solid fa-chevron-down"></i></span>
+                                </button>
+                                <div id="accContent0" class="hidden px-6 pb-5 space-y-3">
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        As referenced in <strong class="text-elasticBlue">"Elastic for Public Sector.PDF"</strong>, organizations must handle massive amounts of decentralized citizen and operational data derived from complex sources[cite: 1].
+                                    </p>
+                                    <ul class="text-xs text-slate-500 space-y-2 pl-4 list-disc">
+                                        <li>Ingests any format (text, images, files, geospatial telemetry) to optimize core workforce workflows[cite: 1].</li>
+                                        <li>Empowers agency dashboards to deliver instant, real-time situational insights to leadership[cite: 1].</li>
+                                        <li>Simplifies citizen interactions with ultra-fast search speed, scale, and exact relevance[cite: 1].</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Accordion 2 -->
+                            <div class="accordion-item">
+                                <button onclick="toggleAccordion(1)" class="w-full py-5 px-6 flex items-center justify-between hover:bg-slate-50/50 transition duration-150 text-left">
+                                    <span class="font-bold text-slate-800 flex items-center text-sm sm:text-base">
+                                        <i class="fa-solid fa-chart-line text-elasticTeal mr-3"></i>
+                                        Operational Resilience & IT Systems
+                                    </span>
+                                    <span id="accIcon1" class="text-slate-400 transition-transform duration-200 transform"><i class="fa-solid fa-chevron-down"></i></span>
+                                </button>
+                                <div id="accContent1" class="hidden px-6 pb-5 space-y-3">
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        Ensure constant compliance, monitor complex environments, and consolidate legacy diagnostic platforms[cite: 1].
+                                    </p>
+                                    <ul class="text-xs text-slate-500 space-y-2 pl-4 list-disc">
+                                        <li>Maintains continuous 24/7 visibility into distributed IT and cloud ecosystems[cite: 1].</li>
+                                        <li>Streamlines DevSecOps pipelines and helps accelerate software releases through unified log search[cite: 1].</li>
+                                        <li>Performs smoothly in DIL (Disconnected, Intermittent, and Limited) cloud setups or tactical edge hubs[cite: 1].</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Accordion 3 -->
+                            <div class="accordion-item">
+                                <button onclick="toggleAccordion(2)" class="w-full py-5 px-6 flex items-center justify-between hover:bg-slate-50/50 transition duration-150 text-left">
+                                    <span class="font-bold text-slate-800 flex items-center text-sm sm:text-base">
+                                        <i class="fa-solid fa-user-shield text-elasticTeal mr-3"></i>
+                                        Security in Depth & Zero Trust Alignment
+                                    </span>
+                                    <span id="accIcon2" class="text-slate-400 transition-transform duration-200 transform"><i class="fa-solid fa-chevron-down"></i></span>
+                                </button>
+                                <div id="accContent2" class="hidden px-6 pb-5 space-y-3">
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        As public databases and systems face relentless cybersecurity pressure, Elastic coordinates security-in-depth protocols[cite: 1].
+                                    </p>
+                                    <ul class="text-xs text-slate-500 space-y-2 pl-4 list-disc">
+                                        <li>Maintains broad visibility across active networks to track advanced indicators of compromise[cite: 1].</li>
+                                        <li>Enables real-time, proactive threat hunting across historical telemetry archives[cite: 1].</li>
+                                        <li>Unifies compliance logs to directly align with the latest executive cybersecurity mandates[cite: 1].</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column (Span 1): Market Validation & Why Partner Cards -->
+                <div class="space-y-8">
+                    
+                    <!-- Market Leadership Carousel Box -->
+                    <div class="bg-elasticNavy text-white rounded-2xl p-6 shadow-sm border border-slate-800 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-elasticTeal/5 rounded-full filter blur-2xl"></div>
+                        
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+                            <div>
+                                <span class="text-[10px] font-bold text-elasticTeal tracking-widest uppercase">Independent Validation</span>
+                                <h4 class="text-base font-extrabold text-slate-100 mt-0.5">Analyst Standing</h4>
+                            </div>
+                            <span class="text-[10px] font-mono text-slate-400">Source: Elastic Leads the Way</span>
+                        </div>
+
+                        <!-- Carousel Area -->
+                        <div class="relative min-h-[190px] flex flex-col justify-between">
+                            
+                            <!-- Slide 1 -->
+                            <div id="slide0" class="carousel-slide space-y-3 animate-fadeIn">
+                                <div class="flex items-center space-x-2 text-elasticYellow text-xs font-bold uppercase tracking-wider">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <span>Cognitive Search & AI</span>
+                                </div>
+                                <h5 class="text-lg font-bold text-white leading-snug">Market Leader in Knowledge Discovery</h5>
+                                <ul class="text-xs text-slate-300 space-y-2">
+                                    <li><i class="fa-solid fa-trophy text-elasticTeal mr-1.5"></i> <strong>Leader:</strong> Forrester Wave™ Cognitive Search Platforms 2025[cite: 2]</li>
+                                    <li><i class="fa-solid fa-trophy text-elasticTeal mr-1.5"></i> <strong>Leader:</strong> IDC MarketScape Knowledge Discovery 2025[cite: 2]</li>
+                                    <li><i class="fa-solid fa-trophy text-elasticTeal mr-1.5"></i> <strong>Leader:</strong> IDC MarketScape Knowledge External-Facing 2024[cite: 2]</li>
+                                </ul>
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div id="slide1" class="carousel-slide space-y-3 hidden animate-fadeIn">
+                                <div class="flex items-center space-x-2 text-elasticTeal text-xs font-bold uppercase tracking-wider">
+                                    <i class="fa-solid fa-eye"></i>
+                                    <span>Observability</span>
+                                </div>
+                                <h5 class="text-lg font-bold text-white leading-snug">Continuous Infrastructure Observability</h5>
+                                <ul class="text-xs text-slate-300 space-y-2">
+                                    <li><i class="fa-solid fa-circle-check text-elasticTeal mr-1.5"></i> <strong>Leader:</strong> Gartner® Magic Quadrant™ Observability 2025[cite: 2]</li>
+                                    <li><i class="fa-solid fa-circle-check text-elasticTeal mr-1.5"></i> <strong>Leader:</strong> IDC MarketScape Observability Platforms 2025[cite: 2]</li>
+                                    <li><i class="fa-solid fa-circle-check text-elasticTeal mr-1.5"></i> <strong>Strong Performer:</strong> Forrester Wave™ AIOps[cite: 2]</li>
+                                </ul>
+                            </div>
+
+                            <!-- Slide 3 -->
+                            <div id="slide2" class="carousel-slide space-y-3 hidden animate-fadeIn">
+                                <div class="flex items-center space-x-2 text-rose-400 text-xs font-bold uppercase tracking-wider">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <span>Security & SIEM</span>
+                                </div>
+                                <h5 class="text-lg font-bold text-white leading-snug">Validated Security Analytics & XDR</h5>
+                                <ul class="text-xs text-slate-300 space-y-2">
+                                    <li><i class="fa-solid fa-star text-elasticTeal mr-1.5"></i> <strong>Leader:</strong> Forrester Wave™ Security Analytics 2025[cite: 2]</li>
+                                    <li><i class="fa-solid fa-star text-elasticTeal mr-1.5"></i> <strong>Leader:</strong> IDC MarketScape Worldwide SIEM 2024[cite: 2]</li>
+                                    <li><i class="fa-solid fa-star text-elasticTeal mr-1.5"></i> <strong>Visionary:</strong> Gartner® Magic Quadrant™ for SIEM 2025[cite: 2]</li>
+                                </ul>
+                            </div>
+
+                            <!-- Carousel Controls -->
+                            <div class="flex items-center justify-between border-t border-slate-800 pt-4 mt-4">
+                                <div class="flex space-x-1" id="carouselIndicators">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-elasticTeal"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="changeSlide(-1)" class="w-7 h-7 bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center justify-center text-slate-300 hover:text-white transition duration-150">
+                                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                                    </button>
+                                    <button onclick="changeSlide(1)" class="w-7 h-7 bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center justify-center text-slate-300 hover:text-white transition duration-150">
+                                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- "Why Partner with Elastic?" Card Section (Interactively reveal details) -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-sm font-extrabold text-slate-500 uppercase tracking-widest">Why Elastic?</h4>
+                            <span class="text-xs text-slate-400"><i class="fa-solid fa-rotate mr-1"></i> Click cards to reveal</span>
+                        </div>
+
+                        <!-- Flip Card 1 -->
+                        <div class="flip-card perspective-1000 h-28 cursor-pointer" onclick="flipCard('card1')">
+                            <div id="card1" class="transform-style-3d transition-transform duration-500 w-full h-full relative">
+                                <div class="backface-hidden absolute inset-0 bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between shadow-sm">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-lg bg-elasticTeal/10 text-elasticTeal flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-code-fork"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="text-sm font-bold text-slate-800 leading-snug">Facilitate Collaboration</h5>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">Build on non-proprietary data formats[cite: 1]</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                                </div>
+                                <div class="backface-hidden rotate-y-180 absolute inset-0 bg-elasticBlue text-white rounded-xl p-4 flex items-center shadow-md">
+                                    <p class="text-xs leading-relaxed">
+                                        Data is stored in non-proprietary schemas so you can share templates, leverage tools, and adopt future integrations easily[cite: 1].
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Flip Card 2 -->
+                        <div class="flip-card perspective-1000 h-28 cursor-pointer" onclick="flipCard('card2')">
+                            <div id="card2" class="transform-style-3d transition-transform duration-500 w-full h-full relative">
+                                <div class="backface-hidden absolute inset-0 bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between shadow-sm">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-lg bg-elasticYellow/10 text-amber-600 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-database"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="text-sm font-bold text-slate-800 leading-snug">Own Your Own Data</h5>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">Control usage without arbitrary friction[cite: 1]</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                                </div>
+                                <div class="backface-hidden rotate-y-180 absolute inset-0 bg-elasticBlue text-white rounded-xl p-4 flex items-center shadow-md">
+                                    <p class="text-xs leading-relaxed">
+                                        Elastic gives you control of how, when, and why your mission analytics are utilized without requiring premium payment overlays[cite: 1].
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Flip Card 3 -->
+                        <div class="flip-card perspective-1000 h-28 cursor-pointer" onclick="flipCard('card3')">
+                            <div id="card3" class="transform-style-3d transition-transform duration-500 w-full h-full relative">
+                                <div class="backface-hidden absolute inset-0 bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between shadow-sm">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-500 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="text-sm font-bold text-slate-800 leading-snug">Secure GenAI Integration</h5>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">Safeguard sensitive agency data silos[cite: 1]</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                                </div>
+                                <div class="backface-hidden rotate-y-180 absolute inset-0 bg-elasticBlue text-white rounded-xl p-4 flex items-center shadow-md">
+                                    <p class="text-xs leading-relaxed">
+                                        Bridge your internal records securely with Large Language Models using Elastic as your protected context relevance layer[cite: 1].
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Trusted By/Users Grid Section -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-widest block mb-4">Used & Trusted By:</span>
+                        <div class="grid grid-cols-2 gap-4 items-center justify-items-center opacity-75">
+                            <span class="text-xs font-bold text-slate-600 border border-slate-200 rounded-md px-3 py-1 bg-slate-50 w-full text-center">U.S. ARMY</span>
+                            <span class="text-xs font-bold text-slate-600 border border-slate-200 rounded-md px-3 py-1 bg-slate-50 w-full text-center">U.S. AIR FORCE</span>
+                            <span class="text-xs font-bold text-slate-600 border border-slate-200 rounded-md px-3 py-1 bg-slate-50 w-full text-center">CISA</span>
+                            <span class="text-xs font-bold text-slate-600 border border-slate-200 rounded-md px-3 py-1 bg-slate-50 w-full text-center">NCIS</span>
+                        </div>
+                        <div class="mt-4 text-center text-[10px] text-slate-400">
+                            Referenced in <strong class="text-slate-500">Elastic for Public Sector.PDF</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Self-Guided Meeting Preparation Tool -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mt-10">
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold uppercase text-elasticBlue tracking-widest">Pre-Meeting Alignment Check</span>
+                    <h3 class="text-2xl font-extrabold text-elasticNavy mt-1">Configure Your Priorities for June 16th</h3>
+                    <p class="text-slate-500 text-sm mt-1 mb-6">Which capabilities are highest priority for DOL leadership to discuss with the Elastic architecture team?</p>
+                    
+                    <div class="space-y-3">
+                        <label class="flex items-start p-3 bg-slate-50 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition duration-150">
+                            <input type="checkbox" checked class="mt-1 mr-3 h-4 w-4 text-elasticTeal focus:ring-elasticTeal rounded border-slate-300">
+                            <div>
+                                <span class="font-bold text-sm text-slate-800">CISA SIEM-as-a-Service Roadmap</span>
+                                <p class="text-xs text-slate-500">Understand the technical integration process and timeline for civilian agency cloud logging requirements.</p>
+                            </div>
+                        </label>
+                        <label class="flex items-start p-3 bg-slate-50 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition duration-150">
+                            <input type="checkbox" class="mt-1 mr-3 h-4 w-4 text-elasticTeal focus:ring-elasticTeal rounded border-slate-300">
+                            <div>
+                                <span class="font-bold text-sm text-slate-800">Zero Trust Data Mesh Integration</span>
+                                <p class="text-xs text-slate-500">Accessing disparate database environments and logs without incurring legacy centralization or bandwidth fees.</p>
+                            </div>
+                        </label>
+                        <label class="flex items-start p-3 bg-slate-50 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition duration-150">
+                            <input type="checkbox" class="mt-1 mr-3 h-4 w-4 text-elasticTeal focus:ring-elasticTeal rounded border-slate-300">
+                            <div>
+                                <span class="font-bold text-sm text-slate-800">AI-driven Security Threat Hunting</span>
+                                <p class="text-xs text-slate-500">Democratizing machine learning capabilities to empower tier-1 analysts to identify threat behaviors natively.</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                        <button onclick="copyPrioritiesNote()" class="bg-elasticNavy hover:bg-elasticBlue text-white font-bold text-sm px-6 py-3 rounded-xl transition duration-150 flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-copy"></i>
+                            <span>Copy Agenda Memo to Clipboard</span>
+                        </button>
+                        <div id="copyAlert" class="hidden text-emerald-600 text-xs font-bold items-center gap-1.5 animate-fadeIn">
+                            <i class="fa-solid fa-circle-check"></i> Priorities copied!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Premium Briefing Footer -->
+        <footer class="bg-elasticNavy text-slate-400 text-xs py-8 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+                <p>This interactive document is configured exclusively as a pre-read briefing tool for the Department of Labor (DOL) executive leadership.</p>
+                <div class="flex flex-wrap justify-center gap-4 text-slate-500">
+                    <span><strong>Source Reference 1:</strong> Elastic for Public Sector.PDF[cite: 1]</span>
+                    <span><strong>Source Reference 2:</strong> Elastic Leads the Way[cite: 2]</span>
+                    <span><strong>Source Reference 3:</strong> CISA Shared SIEM Briefing</span>
+                </div>
+                <p class="text-slate-600 pt-2">&copy; 2026 Elastic Search AI Platform. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script Engine for Interactive UI Control -->
     <script>
-        // Tab Section Management
-        function changeSection(sectionId, element) {
-            // Hide all panels
-            document.querySelectorAll('.section-content').forEach(section => {
-                section.classList.add('hidden');
-                section.classList.remove('block');
-            });
-
-            // Show current target panel
-            const targetSection = document.getElementById(sectionId);
-            targetSection.classList.remove('hidden');
-            targetSection.classList.add('block');
-
-            // Reset tab selectors layout
-            document.querySelectorAll('.section-tab').forEach(tab => {
-                tab.classList.remove('text-white', 'border-elasticBlue', 'bg-slate-900/60');
-                tab.classList.add('text-slate-400', 'border-transparent');
-            });
-
-            // Color the selected active tab button
-            element.classList.remove('text-slate-400', 'border-transparent');
-            element.classList.add('text-white', 'border-elasticBlue', 'bg-slate-900/60');
+        // Tab Management for CISA Section
+        function switchCisaTab(tabIndex) {
+            for (let i = 0; i < 3; i++) {
+                const content = document.getElementById(`cisaTabContent${i}`);
+                const btn = document.getElementById(`tabBtn${i+1}`);
+                if (i === tabIndex) {
+                    content.classList.remove('hidden');
+                    btn.classList.add('text-elasticBlue', 'border-elasticTeal', 'bg-white');
+                    btn.classList.remove('text-slate-500', 'border-transparent');
+                } else {
+                    content.classList.add('hidden');
+                    btn.classList.remove('text-elasticBlue', 'border-elasticTeal', 'bg-white');
+                    btn.classList.add('text-slate-500', 'border-transparent');
+                }
+            }
         }
 
-        // Copy Verbatim Reference File helper
-        function copyTextToClipboard(textToCopy) {
-            const tempInput = document.createElement('input');
-            tempInput.value = textToCopy;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
+        // Slide Management for Analysts validation carousel
+        let currentSlideIndex = 0;
+        const totalSlides = 3;
 
-            const notice = document.getElementById('copyNotice');
-            notice.classList.remove('hidden');
-            setTimeout(() => {
-                notice.classList.add('hidden');
-            }, 3000);
+        function changeSlide(direction) {
+            // Hide current slide
+            document.getElementById(`slide${currentSlideIndex}`).classList.add('hidden');
+            
+            // Calculate next index
+            currentSlideIndex = (currentSlideIndex + direction + totalSlides) % totalSlides;
+            
+            // Show new slide
+            document.getElementById(`slide${currentSlideIndex}`).classList.remove('hidden');
+
+            // Update indicators
+            const indicators = document.getElementById('carouselIndicators').children;
+            for (let i = 0; i < indicators.length; i++) {
+                if (i === currentSlideIndex) {
+                    indicators[i].className = 'w-1.5 h-1.5 rounded-full bg-elasticTeal';
+                } else {
+                    indicators[i].className = 'w-1.5 h-1.5 rounded-full bg-slate-700';
+                }
+            }
         }
 
-        // Log Console Simulation Arrays
-        const logsDataSource = [
-            { type: "INFO", source: "ETA-Benefit-Portal", msg: "Inbound claim submission validated, status: processing" },
-            { type: "AUDIT", source: "BLS-API-Gateway", msg: "API requester credential verified; lease token generated" },
-            { type: "SECURITY", source: "OSHA-Inspection-DB", msg: "User login succeeded: field_inspector_7 from IP 10.45.101.99" },
-            { type: "TELEMETRY", source: "DOL-Core-AD", msg: "System sync complete with FedRAMP Cloud container" },
-            { type: "INGEST", source: "BLS-Public-Portal", msg: "Consumer request indexed via Search AI cluster" },
-            { type: "WARNING", source: "ETA-Benefit-Portal", msg: "Unusual endpoint query latencies mitigated via indexing lifecycle" },
-            { type: "ALERT", source: "OSHA-Security-VPC", msg: "Potential bulk scanning incident blocked by shared rules" }
+        // Accordion Controls
+        function toggleAccordion(index) {
+            const content = document.getElementById(`accContent${index}`);
+            const icon = document.getElementById(`accIcon${index}`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Card Flip Utility
+        function flipCard(cardId) {
+            const card = document.getElementById(cardId);
+            card.classList.toggle('flipped');
+        }
+
+        // Search AI Simulator Engine
+        const SearchKnowledgeBase = [
+            {
+                keywords: ["zero trust", "security in depth", "cybersecurity", "cyber", "protection", "threat"],
+                title: "Security in Depth & Zero Trust Alignment",
+                source: "Elastic for Public Sector.PDF",
+                snippet: "Extract real-time value to secure environments. Real-time situational awareness, threat hunting, and Zero Trust features keep infrastructure safe with sub-second insights[cite: 1]."
+            },
+            {
+                keywords: ["data mesh", "silos", "compatibility", "decentralized", "edge"],
+                title: "Data Mesh Layer Implementation",
+                source: "Elastic for Public Sector.PDF",
+                snippet: "Connect disparate databases by implementing a data mesh layer, letting systems remain in native locations while breaking down legacy operational storage barriers[cite: 1]."
+            },
+            {
+                keywords: ["cisa contract", "siem", "mssp", "ecs", "millions", "funding", "siemaas"],
+                title: "Elastic-CISA Shared Federal SIEM Initiative",
+                source: "MSSP Alert CISA Briefing",
+                snippet: "CISA partners with Elastic on FedRAMP Cloud to deliver SIEM-as-a-Service. The contract is worth $26 million for the first year with a total value up to $130 million over 5 years."
+            },
+            {
+                keywords: ["analyst rankings", "gartner", "forrester", "idc", "observability", "leader"],
+                title: "Analyst Standings and Certifications",
+                source: "Elastic Leads the Way",
+                snippet: "Standing as a verified Leader across core categories: Gartner Magic Quadrant for Observability (2025), Forrester Wave Security Analytics (2025), and IDC MarketScape SIEM (2024)[cite: 2]."
+            },
+            {
+                keywords: ["dil", "tactical edge", "bandwidth", "offline", "disconnected"],
+                title: "DIL (Disconnected, Intermittent, Limited) Operations",
+                source: "Elastic for Public Sector.PDF",
+                snippet: "Supports tactical networks. Remotely tag high-value infrastructure clusters so communications prioritize critical assets even in DIL environments[cite: 1]."
+            },
+            {
+                keywords: ["generative ai", "genai", "llm", "bridge"],
+                title: "Secure Generative AI Integrations",
+                source: "Elastic for Public Sector.PDF",
+                snippet: "Maintains a safe Relevance layer and retrieval interface. Securely link your proprietary datasets directly with public generative AI apps[cite: 1]."
+            }
         ];
 
-        let totalIngestedEventCount = 124842;
-
-        function appendSimulatedLog() {
-            const consoleBox = document.getElementById('telemetryLogConsole');
-            if (!consoleBox) return;
-
-            const selectedLog = logsDataSource[Math.floor(Math.random() * logsDataSource.length)];
-            const timeStr = new Date().toISOString().slice(11, 19);
-            
-            let colorTheme = "text-slate-400 bg-slate-900 border-slate-800";
-            if (selectedLog.type === "SECURITY") colorTheme = "text-blue-400 bg-blue-950/50 border border-blue-900/40";
-            if (selectedLog.type === "ALERT") colorTheme = "text-rose-400 bg-rose-950/60 border border-rose-900/50 font-semibold";
-            if (selectedLog.type === "WARNING") colorTheme = "text-amber-400 bg-amber-950/50 border border-amber-900/40";
-            if (selectedLog.type === "INGEST") colorTheme = "text-emerald-400 bg-emerald-950/50 border border-emerald-900/40";
-
-            const elementContent = `
-                <div class="py-1.5 border-b border-slate-900/60 flex items-center gap-2.5 animate-fadeIn">
-                    <span class="text-slate-500 font-mono">[${timeStr}]</span>
-                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${colorTheme}">${selectedLog.type}</span>
-                    <span class="text-slate-400 font-bold">${selectedLog.source}:</span>
-                    <span class="text-slate-300 font-sans">${selectedLog.msg}</span>
-                </div>
-            `;
-            
-            consoleBox.innerHTML += elementContent;
-            consoleBox.scrollTop = consoleBox.scrollHeight;
-
-            // Increment count dynamically
-            totalIngestedEventCount += Math.floor(Math.random() * 6) + 1;
-            document.getElementById('metricTelemetryCount').textContent = totalIngestedEventCount.toLocaleString();
+        function runSampleSearch(term) {
+            document.getElementById('sandboxSearchInput').value = term;
+            executeInteractiveSearch();
         }
 
-        function triggerDOLSink() {
-            for (let i = 0; i < 4; i++) {
-                setTimeout(appendSimulatedLog, i * 200);
+        function executeInteractiveSearch() {
+            const query = document.getElementById('sandboxSearchInput').value.toLowerCase().trim();
+            const resultsArea = document.getElementById('searchResultsArea');
+            const resultsList = document.getElementById('resultsList');
+            const resultsCount = document.getElementById('resultsCount');
+
+            if (!query) {
+                resultsArea.classList.add('hidden');
+                return;
             }
-        }
 
-        // Continuous simulated stream
-        setInterval(() => {
-            appendSimulatedLog();
-        }, 2800);
+            resultsArea.classList.remove('hidden');
+            resultsList.innerHTML = '';
 
-        // Data Mesh Architecture Toggle Logic
-        function toggleArchitectureDiagram(mode) {
-            const canvas = document.getElementById('architectureCanvas');
-            const btnSilo = document.getElementById('btnSiloArchitecture');
-            const btnMesh = document.getElementById('btnMeshArchitecture');
+            let matchingItems = SearchKnowledgeBase.filter(item => {
+                return item.keywords.some(keyword => query.includes(keyword)) || 
+                       item.title.toLowerCase().includes(query) || 
+                       item.snippet.toLowerCase().includes(query);
+            });
 
-            if (mode === 'silo') {
-                btnSilo.className = "px-3 py-2 text-xs font-semibold rounded bg-rose-950 hover:bg-rose-900 text-white border border-rose-500 transition-all shadow-md";
-                btnMesh.className = "px-3 py-2 text-xs font-semibold rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all";
-                
-                canvas.innerHTML = `
-                    <div class="text-center space-y-3 w-full">
-                        <div class="flex justify-around items-center px-4">
-                            <div class="flex flex-col items-center">
-                                <div class="w-10 h-10 rounded-xl bg-slate-850 text-slate-500 flex items-center justify-center border border-slate-800 shadow-md"><i class="fa-solid fa-server"></i></div>
-                                <span class="text-[9px] text-slate-500 mt-1.5 font-bold">BLS Silo</span>
-                            </div>
-                            <div class="text-rose-600 font-mono"><i class="fa-solid fa-ban text-sm"></i></div>
-                            <div class="flex flex-col items-center opacity-40">
-                                <div class="w-10 h-10 rounded-xl bg-slate-900 text-slate-600 flex items-center justify-center border border-slate-800"><i class="fa-solid fa-lock"></i></div>
-                                <span class="text-[9px] text-slate-600 mt-1.5">No Visibility</span>
-                            </div>
-                            <div class="text-rose-600 font-mono"><i class="fa-solid fa-ban text-sm"></i></div>
-                            <div class="flex flex-col items-center">
-                                <div class="w-10 h-10 rounded-xl bg-slate-850 text-slate-500 flex items-center justify-center border border-slate-800 shadow-md"><i class="fa-solid fa-network-wired"></i></div>
-                                <span class="text-[9px] text-slate-500 mt-1.5 font-bold">OSHA Edge</span>
-                            </div>
-                        </div>
-                        <p class="text-[11px] text-slate-400 max-w-md mx-auto leading-relaxed">
-                            <strong>Silo Inefficiency:</strong> Fragmented system structures. Operational response blocks exist, demanding manual collection runs, slow custom connectors, and latency delays.
-                        </p>
+            resultsCount.textContent = `${matchingItems.length} Search Result${matchingItems.length === 1 ? '' : 's'} Retrieved`;
+
+            if (matchingItems.length === 0) {
+                resultsList.innerHTML = `
+                    <div class="p-4 text-center text-slate-400 text-xs">
+                        <i class="fa-solid fa-face-meh text-lg mb-1 block"></i>
+                        No explicit document matches. Elastic's true Vector search would utilize semantic expansion, but this mock requires keywords like "Zero Trust", "CISA", "Gartner" or "Data Mesh".
                     </div>
                 `;
-            } else {
-                btnMesh.className = "px-3 py-2 text-xs font-semibold rounded bg-purple-950 hover:bg-purple-900 text-white border border-purple-500 transition-all shadow-md";
-                btnSilo.className = "px-3 py-2 text-xs font-semibold rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all";
-                
-                canvas.innerHTML = `
-                    <div class="text-center space-y-3 w-full">
-                        <div class="flex justify-around items-center px-4">
-                            <div class="flex flex-col items-center">
-                                <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center border border-blue-500/30 shadow-md"><i class="fa-solid fa-database"></i></div>
-                                <span class="text-[9px] text-slate-300 mt-1.5 font-semibold">BLS Node</span>
-                            </div>
-                            <div class="text-purple-400 font-mono animate-pulse">&lt; - - &gt;</div>
-                            <div class="flex flex-col items-center">
-                                <div class="w-12 h-12 rounded-2xl bg-purple-500 text-white flex items-center justify-center border border-purple-400 shadow-lg shadow-purple-500/20"><i class="fa-solid fa-magnifying-glass text-lg"></i></div>
-                                <span class="text-[10px] text-purple-300 font-bold mt-1.5">Search AI Layer</span>
-                            </div>
-                            <div class="text-purple-400 font-mono animate-pulse">&lt; - - &gt;</div>
-                            <div class="flex flex-col items-center">
-                                <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center border border-teal-500/30 shadow-md"><i class="fa-solid fa-terminal"></i></div>
-                                <span class="text-[9px] text-slate-300 mt-1.5 font-semibold">OSHA Edge</span>
-                            </div>
-                        </div>
-                        <p class="text-[11px] text-slate-300 max-w-md mx-auto leading-relaxed">
-                            <strong>Elastic Data Mesh Advantage:</strong> Information remains securely decentralized. Instantly search disparate systems globally with zero costly replication cycles.
-                        </p>
+                return;
+            }
+
+            matchingItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = "p-3 bg-slate-50 border border-slate-200 rounded-lg hover:border-elasticTeal transition duration-150";
+                div.innerHTML = `
+                    <div class="flex items-center justify-between mb-1">
+                        <h6 class="text-xs font-extrabold text-elasticBlue">${item.title}</h6>
+                        <span class="text-[9px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded font-mono">${item.source}</span>
                     </div>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">${item.snippet}</p>
                 `;
-            }
+                resultsList.appendChild(div);
+            });
         }
 
-        // Strategic ROI Calculation logic
-        function calculateStrategicMetrics() {
-            const ingestOption = parseInt(document.getElementById('estIngest').value);
-            const storageMode = document.getElementById('estStorage').value;
-            const alertsMode = document.getElementById('estIncidents').value;
+        // Copy Selected Priorities
+        function copyPrioritiesNote() {
+            const defaultMemo = `Department of Labor Executive Meeting Pre-Read Memo:\n- Priority Selected: Modernization & Deployment details of the CISA $130M Shared Federal SIEM initiative.\n- Priority Selected: Solving local system silos with Elastic's Data Mesh design pattern.\n- Source reference verbatim: Elastic for Public Sector.PDF, Elastic Leads the Way.`;
+            
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = defaultMemo;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
 
-            let projectedFinancialSavings = 0;
-            let computedAccelerationStr = "92% Acceleration";
-
-            // Baseline formula mock calculations
-            if (ingestOption === 50) {
-                projectedFinancialSavings = 120000;
-            } else if (ingestOption === 150) {
-                projectedFinancialSavings = 380000;
-            } else if (ingestOption === 500) {
-                projectedFinancialSavings = 840000;
-            } else if (ingestOption === 1000) {
-                projectedFinancialSavings = 1680000;
-            }
-
-            // Adjustment for lifecycle tier savings
-            if (storageMode === 'cold') {
-                projectedFinancialSavings = Math.floor(projectedFinancialSavings * 1.45);
-            }
-
-            // Adjustment for alerts response speedup
-            if (alertsMode === 'high') {
-                computedAccelerationStr = "96% Acceleration";
-            } else {
-                computedAccelerationStr = "91% Acceleration";
-            }
-
-            // Render output changes
-            document.getElementById('outSavings').innerText = `$${(projectedFinancialSavings / 1000).toFixed(0)}k / year`;
-            document.getElementById('outMttd').innerText = computedAccelerationStr;
+            const alertEl = document.getElementById('copyAlert');
+            alertEl.classList.remove('hidden');
+            alertEl.classList.add('flex');
+            setTimeout(() => {
+                alertEl.classList.add('hidden');
+                alertEl.classList.remove('flex');
+            }, 3000);
         }
-
-        // Initialize state on page load
-        window.onload = function() {
-            const consoleBox = document.getElementById('telemetryLogConsole');
-            if (consoleBox) {
-                consoleBox.innerHTML = `<div class="text-slate-500 py-1">// Initializing CISA SIEMaaS Cloud Core Connection...</div>`;
-            }
-            triggerDOLSink();
-            toggleArchitectureDiagram('mesh');
-            calculateStrategicMetrics();
-        };
     </script>
 </body>
 </html>
